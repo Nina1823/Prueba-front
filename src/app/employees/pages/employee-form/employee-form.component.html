@@ -1,0 +1,37 @@
+<div class="container mt-5">
+    <div class="card shadow rounded-4 border-0">
+        <div class="card-body">
+            <h2 class="text-primary mb-4">{{ isEditMode ? 'Editar' : 'Registrar' }} Empleado</h2>
+
+            <form [formGroup]="form" (ngSubmit)="onSubmit()">
+                <div class="row">
+                    <div class="col-md-6 mb-3" *ngFor="let campo of [
+            { name: 'nombre', label: 'Nombre' },
+            { name: 'correo', label: 'Correo', type: 'email' },
+            { name: 'cargo', label: 'Cargo' },
+            { name: 'departamento', label: 'Departamento' },
+            { name: 'telefono', label: 'Teléfono' },
+            { name: 'fechaIngreso', label: 'Fecha de Ingreso', type: 'date' }
+          ]">
+                        <label class="form-label">{{ campo.label }}</label>
+                        <input [type]="campo.type || 'text'" class="form-control" [formControlName]="campo.name" />
+                        <div class="text-danger small"
+                            *ngIf="form.get(campo.name)?.touched && form.get(campo.name)?.invalid">
+                            Campo inválido
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-check form-switch mb-4">
+                    <input type="checkbox" class="form-check-input" formControlName="Activo" id="activo">
+                    <label for="activo" class="form-check-label">Empleado Activo</label>
+                </div>
+
+                <button class="btn btn-primary" type="submit" [disabled]="form.invalid">
+                    {{ isEditMode ? 'Guardar Cambios' : 'Registrar' }}
+                </button>
+                <a routerLink="/empleados" class="btn btn-outline-secondary ms-2">Cancelar</a>
+            </form>
+        </div>
+    </div>
+</div>

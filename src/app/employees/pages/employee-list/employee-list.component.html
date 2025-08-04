@@ -1,0 +1,63 @@
+<div class="container mt-5">
+    <div class="card shadow rounded-4 border-0">
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label for="filtro" class="form-label">Filtrar por Departamento:</label>
+                <select class="form-select" id="filtro" [(ngModel)]="filtroDepartamento" (change)="filtrarPorDepartamento()">
+                    <option value="">Todos</option>
+                    <option *ngFor="let dpto of departamentos" [value]="dpto">
+                        {{ dpto }}
+                    </option>
+                </select>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="text-primary mb-0">Lista de Empleados</h2>
+                <a class="btn btn-outline-primary" routerLink="/empleados/create">
+                    ➕ Nuevo Empleado
+                </a>
+            </div>
+
+            <table class="table table-striped table-hover align-middle">
+
+                <thead class="table-primary">
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Correo</th>
+                        <th>Cargo</th>
+                        <th>Departamento</th>
+                        <th>Teléfono</th>
+                        <th>Ingreso</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let emp of employees">
+                        <td>{{ emp.nombre }}</td>
+                        <td>{{ emp.correo }}</td>
+                        <td>{{ emp.cargo || '-' }}</td>
+                        <td>{{ emp.departamento || '-' }}</td>
+                        <td>{{ emp.telefono || '-' }}</td>
+                        <td>{{ emp.fechaIngreso | date: 'yyyy-MM-dd' }}</td>
+                        <td>
+                            <span class="badge rounded-pill" [ngClass]="emp.Activo ? 'bg-success' : 'bg-danger'">
+                                {{ emp.Activo ? 'Activo' : 'Inactivo' }}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary me-2" (click)="onEdit(emp.idEmpleado)">
+                                ✏️ Editar
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" (click)="onDelete(emp.idEmpleado)">
+                                🗑️ Eliminar
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
